@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cutefish's Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Source+Serif+4:wght@650;750&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="課程工作區">
+        <div class="brand">
+          <span class="brand-mark">E</span>
+          <div>
+            <p>Cutefish's Studio</p>
+          </div>
+        </div>
+
+        <nav class="steps" aria-label="製作步驟">
+          <button class="step is-active" data-step="brief">
+            <span>01</span>
+            <strong>Upload</strong>
+          </button>
+          <button class="step" data-step="dictation">
+            <span>02</span>
+            <strong>AI Analysis</strong>
+          </button>
+          <button class="step" data-step="voice">
+            <span>03</span>
+            <strong>Free Voice</strong>
+          </button>
+          <button class="step" data-step="render">
+            <span>04</span>
+            <strong>Timeline</strong>
+          </button>
+          <button class="step" data-step="export">
+            <span>05</span>
+            <strong>Export</strong>
+          </button>
+        </nav>
+
+        <div class="teacher-note">
+          <p>今日任務</p>
+          <strong>把英文課簡報變成有聲音、有節奏、可複習的教學影片</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Cutefish's English World</p>
+            <h1>Cutefish's Studio</h1>
+            <p class="hero-copy">AI Presentation-to-Video Studio for English teaching. Turn slides into cinematic teaching videos with script, voice, captions, timeline, transitions, and async MP4 export.</p>
+          </div>
+          <button class="icon-button" id="saveProject" title="儲存專案" aria-label="儲存專案">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h12l2 2v16H5z" />
+              <path d="M8 3v6h8V3" />
+              <path d="M8 21v-7h8v7" />
+            </svg>
+          </button>
+        </header>
+
+        <section class="status-strip" aria-label="製作狀態">
+          <div>
+            <span class="dot is-ready"></span>
+            <p>素材</p>
+            <strong id="slideStatus">尚未加入</strong>
+          </div>
+          <div>
+            <span class="dot"></span>
+            <p>逐字稿</p>
+            <strong id="transcriptStatus">等待口述</strong>
+          </div>
+          <div>
+            <span class="dot"></span>
+            <p>聲音</p>
+            <strong id="voiceStatus">未選擇</strong>
+          </div>
+          <div>
+            <span class="dot"></span>
+            <p>影片</p>
+            <strong id="videoStatus">未產生</strong>
+          </div>
+        </section>
+
+        <section class="pipeline-section" aria-label="影片生成架構">
+          <div class="pipeline-card is-current">
+            <span>01</span>
+            <strong>PPT / PDF / Markdown</strong>
+            <p>匯入簡報或雲端連結</p>
+          </div>
+          <div class="pipeline-card">
+            <span>02</span>
+            <strong>AI Analysis</strong>
+            <p>分頁理解、重點標示、講稿分段</p>
+          </div>
+          <div class="pipeline-card">
+            <span>03</span>
+            <strong>Original Audio / Web TTS</strong>
+            <p>原始口述音軌或瀏覽器旁白</p>
+          </div>
+          <div class="pipeline-card">
+            <span>04</span>
+            <strong>Remotion Timeline</strong>
+            <p>字幕、轉場、zoom、highlight</p>
+          </div>
+          <div class="pipeline-card">
+            <span>05</span>
+            <strong>Async MP4 Export</strong>
+            <p>背景渲染，完成後保存連結</p>
+          </div>
+        </section>
+
+        <section class="panel-grid">
+          <article class="panel primary-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">01 Upload</p>
+                <h2>匯入簡報素材</h2>
+              </div>
+              <span class="tag">PPT / PDF / Markdown / Link</span>
+            </div>
+
+            <label class="field">
+              <span>課程名稱</span>
+              <input id="lessonTitle" type="text" placeholder="例如：高二英文關係代名詞完整講解" />
+            </label>
+
+            <label class="field">
+              <span>簡報連結</span>
+              <input id="deckUrl" type="url" placeholder="貼上你的簡報雲端連結" />
+            </label>
+
+            <label class="upload-box">
+              <input id="deckFile" type="file" accept=".ppt,.pptx,.pdf,.md,.markdown" />
+              <span>上傳 PPT / PDF / Markdown</span>
+              <strong id="fileName">尚未選擇檔案</strong>
+            </label>
+
+            <div class="split-fields">
+              <label class="field">
+                <span>年級</span>
+                <select id="gradeLevel">
+                  <option>高中一年級</option>
+                  <option selected>高中二年級</option>
+                  <option>高中三年級</option>
+                  <option>學測總複習</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>主題</span>
+                <select id="lessonTopic">
+                  <option>文法</option>
+                  <option>閱讀</option>
+                  <option>寫作</option>
+                  <option>單字</option>
+                  <option>學測題型</option>
+                </select>
+              </label>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">02 AI Analysis</p>
+                <h2>口述轉稿與分頁理解</h2>
+              </div>
+              <button class="round-button" id="recordButton" title="開始語音輸入" aria-label="開始語音輸入">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" />
+                  <path d="M19 11a7 7 0 0 1-14 0" />
+                  <path d="M12 18v3" />
+                  <path d="M8 21h8" />
+                </svg>
+              </button>
+            </div>
+
+            <textarea
+              id="transcript"
+              rows="9"
+              placeholder="按下麥克風後開始講課，或直接貼上你已經錄好的逐字稿。"
+            ></textarea>
+            <div class="action-row">
+              <button class="secondary-button" id="polishTranscript">整理成教學講稿</button>
+              <button class="secondary-button" id="buildAlignment">對齊投影片</button>
+              <button class="secondary-button" id="downloadTranscript">下載文字稿</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">03 Free Voice</p>
+                <h2>免費聲音來源</h2>
+              </div>
+              <span class="pill is-free">Free MVP</span>
+            </div>
+
+            <div class="voice-box">
+              <div class="voice-meter" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <strong>Original Teacher Audio</strong>
+                <p>免費版優先使用你的原始口述聲音，不需要付費聲音服務，也不做聲音複製，學生聽到的就是你的自然講課節奏。</p>
+              </div>
+            </div>
+
+            <label class="upload-box">
+              <input id="audioFile" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.webm" />
+              <span>上傳原始口述音檔</span>
+              <strong id="audioFileName">尚未選擇音檔</strong>
+            </label>
+
+            <label class="field">
+              <span>聲音模式</span>
+              <select id="voiceMode">
+                <option value="original">使用我的原始口述聲音</option>
+                <option value="browser">使用瀏覽器內建旁白</option>
+                <option value="silent">先輸出無配音草稿</option>
+              </select>
+            </label>
+
+            <div class="phase-note">
+              <strong>完全免費版策略</strong>
+              <p>第一版不使用聲音複製。YouTube 舊影片和 AI 本人聲音可留到未來進階版；現在先專注原聲音軌、字幕、timeline 和 MP4 輸出。</p>
+            </div>
+          </article>
+
+          <article class="panel output-panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">05 Export</p>
+                <h2>非同步自動成片</h2>
+              </div>
+              <button class="primary-button" id="renderVideo">產生影片</button>
+            </div>
+
+            <div class="video-preview" id="videoPreview">
+              <div class="slide-frame">
+                <p>English Grammar</p>
+                <strong id="previewTitle">等待課程資料</strong>
+                <span id="previewSubtitle">Timeline 將控制投影片、字幕、轉場與重點標示</span>
+              </div>
+            </div>
+
+            <div class="split-fields">
+              <label class="field">
+                <span>影片格式</span>
+                <select id="videoFormat">
+                  <option value="youtube">YouTube 16:9</option>
+                  <option value="shorts">Shorts 9:16</option>
+                  <option value="square">Square 1:1</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>目標長度</span>
+                <select id="videoLength">
+                  <option value="short">5-8 分鐘</option>
+                  <option value="medium" selected>8-15 分鐘</option>
+                  <option value="long">15-30 分鐘</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>影片連結</span>
+              <input id="videoUrl" type="url" placeholder="成片後自動填入，或貼上 Loom / YouTube / Drive 連結" />
+            </label>
+          </article>
+        </section>
+
+        <section class="timeline-section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Remotion Timeline</p>
+              <h2>場景、字幕與投影片同步表</h2>
+            </div>
+            <button class="text-button" id="copySummary">複製課程摘要</button>
+          </div>
+          <div class="alignment-table" id="alignmentTable" aria-live="polite"></div>
+        </section>
+
+        <section class="architecture-section" aria-label="推薦技術組合">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Recommended Stack</p>
+              <h2>建議採用的影片生成架構</h2>
+            </div>
+            <span class="tag">Async render first</span>
+          </div>
+          <div class="stack-grid">
+            <div class="stack-item">
+              <strong>VANTA + Remotion</strong>
+              <p>作為影片 composition 與 timeline 主體，處理場景、轉場、字幕與長影片輸出。</p>
+            </div>
+            <div class="stack-item">
+              <strong>Original Audio / Web TTS</strong>
+              <p>免費版使用老師原始錄音，或用瀏覽器內建旁白產生草稿音軌，不依賴付費聲音複製。</p>
+            </div>
+            <div class="stack-item">
+              <strong>Whisper</strong>
+              <p>轉錄口述、產生字幕與 word timing，讓字幕能跟影片節奏同步。</p>
+            </div>
+            <div class="stack-item">
+              <strong>FFmpeg Render Queue</strong>
+              <p>背景輸出 MP4，支援 5-30 分鐘課程影片，完成後保存影片連結。</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
